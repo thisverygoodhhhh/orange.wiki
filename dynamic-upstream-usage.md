@@ -32,7 +32,9 @@ location /{
 ----
 tips:
 
-此插件有一个问题。不能做请求-响应的双向替换。
+## 问题
+
+#### 不能做请求-响应的双向替换。
 
 ```
 location /pppppp{
@@ -44,8 +46,9 @@ location /pppppp{
 
 对于nginx 配置此项配置，是可以做双向替换。就是当`www.xxxx.com/pppppp`请求命中上面的 `location` 的结果的时候， `upstream` 响应结果中的 `upstream` 里面的上游服务器的地址会被替换回 `www.xxxx.com/pppppp`
 
-而此插件，当 把请求 `www.xxxx.com/uri1` 映射到 `upstrem` 的时候，不能把 响应结果中的`upstream` 反过来替换为 `www.xxxx.com/uri1`。
+此插件不能做请求-响应的双向替换。当把请求 `www.xxxx.com/uri1` 映射到 `upstrem` 的时候，不能把响应结果中的`upstream` 反过来替换为 `www.xxxx.com/uri1`。
 
+#### 使用注意
 
 1. 添加`Host`此栏是遇到了30x不能正常跳转问题。当把 `www.xxxx.com/uri1/uri` 映射到 `upstrem/uri` 上的时候，如果upstream 应用中有30x跳转则需要把 `www.xxxx.com/uri1` 配置到此栏目。
 2. web中<a herf='/url'>绝对路径需要改成相对路径
