@@ -37,7 +37,7 @@ tips:
 ```
 location /pppppp{
 
-    proxy_pass http://upstream/ppp
+    proxy_pass http://upstream/xxx
 }
 
 ```
