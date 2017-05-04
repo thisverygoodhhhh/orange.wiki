@@ -30,9 +30,9 @@ location /{
 1. `Host` 配合`nginx.conf` 更改host header。
 2. `upstream` 选择框。程序读取配置中 所有 `upstream` 块的名字选择后，名字会自动填写到负载一栏中。
 ----
-tips:
 
-## 问题
+
+##Tips: 问题
 
 #### 不能做请求-响应的双向替换。
 
@@ -50,5 +50,8 @@ location /pppppp{
 
 #### 使用注意
 
-1. 添加`Host`此栏是遇到了30x不能正常跳转问题。当把 `www.xxxx.com/uri1/uri` 映射到 `upstrem/uri` 上的时候，如果upstream 应用中有30x跳转则需要把 `www.xxxx.com/uri1` 配置到此栏目。
-2. web中<a herf='/url'>绝对路径需要改成相对路径
+1. 为什么添加`Host`此栏？
+    实践中使用此插件遇到了30x不能正常跳转问题。当把 `www.xxxx.com/uri1/uri` 映射到 `upstrem/uri` 上的时候，如果upstream 应用中有30x跳转则需要把 `www.xxxx.com/uri1` 配置到此栏目。
+2. 为什么不使用 headers 插件修改？
+    headers 插件底层使用ngx.req.set_header 函数做修改`www.xxxx.com/uri1`这种格式，其不能成功设置。这里使用的proxy_set_header命令做的修改。
+3. web中<a herf='/url'>绝对路径需要改成相对路径
