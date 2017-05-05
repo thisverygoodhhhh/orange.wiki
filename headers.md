@@ -11,4 +11,17 @@
 
 ![imgs/headers.png](imgs/headers.png)
 
+## 注意事项总结
+- proxy_pass默认会重写host，在常规的proxy_pass中，可能还是需要使用proxy_set_header命令修正Host头
+- 有些头域，或者应该是HOP-BY-HOP头域没办法通过ngx.req.set_header设置，比如Connection、upgrade等等。 解决方式参考 https://github.com/sumory/orange/pull/106/files
 
+
+
+---
+其他一些参考资料
+- https://groups.google.com/forum/#!topic/openresty/qsSBuymjHQU
+- http://www.cnblogs.com/kyrios/p/ngx_lua-httpclient-using-capture-and-proxy.html
+- https://openresty.org/download/agentzh-nginx-tutorials-zhcn.html#01-NginxVariables04
+- http://nginx.org/en/docs/http/websocket.html
+- http://nginx.org/en/docs/http/ngx_http_map_module.html#map
+- https://github.com/openresty/lua-nginx-module/issues/521
